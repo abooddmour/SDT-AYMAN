@@ -36,7 +36,7 @@ def capture(output):
             reservation.bind(("127.0.0.1", 0))
             port = reservation.getsockname()[1]
         url = f"http://127.0.0.1:{port}"
-        env = dict(os.environ, MASAR_DATA_DIR=str(folder), MASAR_EVIDENCE_DIR=str(output),
+        env = dict(os.environ, SDT_DATA_DIR=str(folder), SDT_EVIDENCE_DIR=str(output),
                    PYTHONPATH=sysconfig.get_path("purelib"))
         # The venv Windows executable redirects to a different process. Use the
         # same interpreter and installed dependencies without the redirector.
@@ -68,7 +68,7 @@ def capture(output):
                              if line.split() and line.split()[-1] == str(server.pid)
                              and "LISTENING" in line]
                 assert [entry[1] for entry in listeners] == [f"127.0.0.1:{port}"], listeners
-                assert http["body"] == {"service": "masar-sentinel", "status": "ok", "scope": "loopback"}
+                assert http["body"] == {"service": "sdt", "status": "ok", "scope": "loopback"}
                 http["collected_utc"] = utc()
                 http["application_pid"] = server.pid
                 http["listener_rows"] = listeners
@@ -78,8 +78,8 @@ def capture(output):
                     stream.write("\n")
                 # Child uses generated credentials only in this temporary run.
                 capture_env = dict(
-                    env, MASAR_CAPTURE_ORIGIN=url, MASAR_CAPTURE_DIRECTORY=str(output),
-                    MASAR_CAPTURE_ADMIN=users["demo-admin"], MASAR_CAPTURE_ANALYST=users["demo-analyst"],
+                    env, SDT_CAPTURE_ORIGIN=url, SDT_CAPTURE_DIRECTORY=str(output),
+                    SDT_CAPTURE_ADMIN=users["demo-admin"], SDT_CAPTURE_ANALYST=users["demo-analyst"],
                 )
                 subprocess.run(["node", "scripts/browser_capture.cjs"], env=capture_env, check=True, timeout=100)
             finally:

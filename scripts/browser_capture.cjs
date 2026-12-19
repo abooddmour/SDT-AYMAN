@@ -1,13 +1,13 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { chromium } = require(process.env.MASAR_PLAYWRIGHT_MODULE || "playwright");
+const { chromium } = require(process.env.SDT_PLAYWRIGHT_MODULE || "playwright");
 
 async function capture() {
-  const origin = new URL(process.env.MASAR_CAPTURE_ORIGIN);
+  const origin = new URL(process.env.SDT_CAPTURE_ORIGIN);
   assert.equal(origin.hostname, "127.0.0.1");
-  const output = process.env.MASAR_CAPTURE_DIRECTORY;
-  const browser = await chromium.launch({ executablePath: process.env.MASAR_CHROME, headless: true });
+  const output = process.env.SDT_CAPTURE_DIRECTORY;
+  const browser = await chromium.launch({ executablePath: process.env.SDT_CHROME, headless: true });
   const errors = [];
   const checks = [];
   function recorded(check, status, detail) {
@@ -42,7 +42,7 @@ async function capture() {
 
   try {
     const desktop = await newPage({ width: 1200, height: 920 });
-    await login(desktop, "demo-admin", process.env.MASAR_CAPTURE_ADMIN);
+    await login(desktop, "demo-admin", process.env.SDT_CAPTURE_ADMIN);
     const run = JSON.parse(await fs.readFile(path.join(output, "retest.json"), "utf8"));
     const metric = desktop.getByRole("link", { name: /Documented control checks/ }).locator("strong");
     assert.equal(await metric.innerText(), String(run.checks.length));
@@ -81,7 +81,7 @@ async function capture() {
     recorded("Activity timeline", "Verified", "Local incident timeline showed a reviewed request-integrity event.");
 
     const mobile = await newPage({ width: 390, height: 844 });
-    await login(mobile, "demo-analyst", process.env.MASAR_CAPTURE_ANALYST);
+    await login(mobile, "demo-analyst", process.env.SDT_CAPTURE_ANALYST);
     await mobile.getByRole("link", { name: "Records", exact: true }).click();
     await mobile.getByRole("heading", { name: "Records", exact: true }).waitFor();
     assert.equal(await mobile.getByRole("link", { name: "Accounts", exact: true }).count(), 0);

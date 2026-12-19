@@ -1,4 +1,4 @@
-"""MASAR Sentinel local application and command line entry point."""
+"""SDT (Security Decision Tracer) local application and command line entry point."""
 
 import hashlib
 import hmac
@@ -76,12 +76,12 @@ def digest(token):
 def create_app(config=None):
     app = Flask(__name__)
     app.config.from_mapping(
-        DATA_DIR=Path(os.environ.get("MASAR_DATA_DIR", ROOT / "instance")),
-        EVIDENCE_DIR=Path(os.environ.get("MASAR_EVIDENCE_DIR", ROOT / "evidence")),
-        SECRET_KEY=os.environ.get("MASAR_SECRET"),
+        DATA_DIR=Path(os.environ.get("SDT_DATA_DIR", ROOT / "instance")),
+        EVIDENCE_DIR=Path(os.environ.get("SDT_EVIDENCE_DIR", ROOT / "evidence")),
+        SECRET_KEY=os.environ.get("SDT_SECRET"),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Strict",
-        SESSION_COOKIE_NAME="masar_session",
+        SESSION_COOKIE_NAME="sdt_session",
         TRUSTED_HOSTS=["127.0.0.1", "localhost"],
         MAX_CONTENT_LENGTH=16_384,
         MAX_FORM_MEMORY_SIZE=16_384,
@@ -102,7 +102,7 @@ def create_app(config=None):
                 stream.write(secrets.token_hex(32))
         app.config["SECRET_KEY"] = key.read_text(encoding="ascii").strip()
     if len(app.config["SECRET_KEY"]) < 32:
-        raise RuntimeError("MASAR_SECRET must contain at least 32 characters")
+        raise RuntimeError("SDT_SECRET must contain at least 32 characters")
 
     def db():
         if "db" not in g:
@@ -209,7 +209,7 @@ def create_app(config=None):
     @app.get("/health")
     def health():
         db().execute("SELECT 1").fetchone()
-        return jsonify(service="masar-sentinel", status="ok", scope="loopback")
+        return jsonify(service="sdt", status="ok", scope="loopback")
 
     dummy_hash = generate_password_hash(secrets.token_hex(32))
 

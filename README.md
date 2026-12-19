@@ -1,15 +1,14 @@
-![MASAR Sentinel — web application controls and incident detection](docs/media/banner.png)
+![SDT · Security Decision Tracer — web application controls and incident detection](docs/media/banner.png)
 
-[![Verify defensive controls](https://github.com/abooddmour/MASAR-Sentinel/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/abooddmour/MASAR-Sentinel/actions/workflows/verify.yml)
-[![12 tests passed at 42cfe0d](https://img.shields.io/badge/tests_at_42cfe0d-12_passed-00786D)](https://github.com/abooddmour/MASAR-Sentinel/actions/runs/49901780692)
+[![Verify defensive controls](https://github.com/abooddmour/SDT-AYMAN/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/abooddmour/SDT-AYMAN/actions/workflows/verify.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-24445B)
 [![MIT License](https://img.shields.io/badge/license-MIT-24445B)](LICENSE)
 
-MASAR Sentinel is a local Flask and SQLite application for tracing a security decision from an HTTP response to the audit event, detection rule and incident that follow. Analysts work with their own records. Administrators can inspect all records and review incidents.
+SDT (Security Decision Tracer) is a local Flask and SQLite application for tracing a security decision from an HTTP response to the audit event, detection rule and incident that follow. Analysts work with their own records. Administrators can inspect all records and review incidents.
 
 [Architecture](docs/ARCHITECTURE.md) · [Verified findings](reports/ASSESSMENT.md) · [Run locally](#run-locally)
 
-![MASAR Sentinel workspace and control results in a synthetic session](docs/media/overview.png)
+![SDT workspace and control results in a synthetic session](docs/media/overview.png)
 
 ## How a denial reaches the reviewer
 
@@ -59,4 +58,11 @@ Open [the local application](http://127.0.0.1:8787/) with a generated demo accou
 - [Research and attribution](docs/RESEARCH.md)
 - [Security policy](SECURITY.md) and [MIT license](LICENSE)
 
-The assessment covers selected defensive controls. The intentionally vulnerable educational edition and the comprehensive penetration test required by the academic web testing category remain incomplete.
+The assessment covers selected defensive controls. An intentionally vulnerable educational edition and a full penetration test are outside the scope of this version.
+
+## Authors
+
+- Abdel Rahman Wasfi Fawwaz Aldhmour
+- Ayman Thaer Radwan Al Rawash
+
+Released under the [MIT license](LICENSE).

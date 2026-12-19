@@ -24,7 +24,7 @@ python_bin=.venv/bin/python
 
 Open [127.0.0.1:8787](http://127.0.0.1:8787/). Use a synthetic account printed by the seed command. Seeding requires an empty user table. For a private blank workspace, use the local CLI command add-user with a username and choose a password when prompted. Stop the server with Ctrl+C.
 
-The default instance directory holds the SQLite database and generated session key. Choose a separate directory with MASAR_DATA_DIR. If port 8787 is occupied, pass --port 8788 to serve and use the corresponding URL.
+The default instance directory holds the SQLite database and generated session key. Choose a separate directory with SDT_DATA_DIR. If port 8787 is occupied, pass --port 8788 to serve and use the corresponding URL.
 
 ## Re-run verification
 

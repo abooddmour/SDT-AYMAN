@@ -118,10 +118,10 @@ def run(artifacts, phase):
                   and bool(review), f"Administrator marked incident {incident[0]} reviewed and audit recorded it.", response)
             detection["review_audit_id"] = review[0]
 
-        raw_cookie = analyst.get_cookie("masar_session").value
+        raw_cookie = analyst.get_cookie("sdt_session").value
         response = analyst.post("/logout", data={"_csrf": csrf(analyst, "/")})
         assert response.status_code == 303
-        analyst.set_cookie("masar_session", raw_cookie)
+        analyst.set_cookie("sdt_session", raw_cookie)
         response = analyst.get("/records")
         check("CTL-11", "Server-side session revocation", response.status_code == 302,
               "The cleared server-side session no longer authenticated the previous browser session.", response)

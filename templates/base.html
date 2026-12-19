@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Overview{% endblock %} · MASAR Sentinel</title>
+  <title>{% block title %}Overview{% endblock %} · SDT</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='console.css') }}">
 </head>
 <body class="{{ 'signed-in' if g.user else 'signed-out' }}">
@@ -11,7 +11,7 @@
   <aside class="sidebar">
     <a class="brand" href="{{ url_for('dashboard') }}">
       <span class="brand-icon" aria-hidden="true"><span></span></span>
-      <span>MASAR<strong>Sentinel</strong></span>
+      <span>SDT<strong>Tracer</strong></span>
     </a>
     {% if g.user %}
     <nav aria-label="Workspace">
